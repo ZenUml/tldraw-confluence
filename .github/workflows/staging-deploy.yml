@@ -81,13 +81,10 @@ jobs:
             exit 1
           fi
 
-      # Keep the repository build on Node 22.22.3. Only the Forge CLI switches
-      # to Node 20, matching conf-app's workaround for intermittent node-fetch
-      # "Premature close" failures while Forge fetches platform schemas.
-      - name: Use Node 20 for Forge CLI (node-fetch "Premature close" workaround)
+      - name: Set up Node for Forge CLI
         uses: actions/setup-node@v5
         with:
-          node-version: "20.x"
+          node-version: "24.x"
 
       - name: Deploy existing app to Forge staging
         shell: bash

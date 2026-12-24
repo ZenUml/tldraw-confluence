@@ -94,12 +94,9 @@ describe('GitHub workflow contracts', () => {
       VITE_ENVIRONMENT_TYPE: 'staging',
       VITE_MIXPANEL_TOKEN: '${{ vars.VITE_MIXPANEL_TOKEN }}',
     });
-    const forgeNode = stepByName(
-      deploy,
-      'Use Node 20 for Forge CLI (node-fetch "Premature close" workaround)',
-    );
+    const forgeNode = deploy.steps.findLast((step) => step.uses?.startsWith('actions/setup-node@'));
     const forgeDeploy = stepByName(deploy, 'Deploy existing app to Forge staging');
-    expect(forgeNode.with['node-version']).toBe('20.x');
+    expect(forgeNode.with['node-version']).toBe('24.x');
     expect(forgeDeploy.run.trim().split('\n')).toEqual([
       'pnpm forge:deploy:disable-analytics',
       'pnpm forge:lint:tldraw:staging',
@@ -134,6 +131,8 @@ describe('GitHub workflow contracts', () => {
       VITE_ENVIRONMENT_TYPE: 'production',
       VITE_MIXPANEL_TOKEN: '${{ vars.VITE_MIXPANEL_TOKEN }}',
     });
+    const forgeNode = release.steps.findLast((step) => step.uses?.startsWith('actions/setup-node@'));
+    expect(forgeNode.with['node-version']).toBe('24.x');
     const forgeDeploy = stepByName(release, 'Deploy existing app to Forge production');
     expect(forgeDeploy.run.trim().split('\n')).toEqual([
       'pnpm forge:deploy:disable-analytics',

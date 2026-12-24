@@ -62,10 +62,10 @@ jobs:
             exit 1
           fi
 
-      - name: Use Node 20 for Forge CLI (node-fetch "Premature close" workaround)
+      - name: Set up Node for Forge CLI
         uses: actions/setup-node@v5
         with:
-          node-version: "20.x"
+          node-version: "24.x"
 
       - name: Deploy existing app to Forge production
         shell: bash
